@@ -1,0 +1,418 @@
+{
+  "model_analyzed": "tfidf_lr",
+  "total_test_samples": 1859,
+  "total_errors": 429,
+  "error_rate": 0.2308,
+  "confusion_pairs": {
+    "background -> result": 134,
+    "method -> background": 113,
+    "background -> method": 108,
+    "result -> background": 35,
+    "method -> result": 28,
+    "result -> method": 11
+  },
+  "section_breakdown": [
+    {
+      "section_name": "Discussion",
+      "total": 471,
+      "errors": 107,
+      "error_rate": 0.2272
+    },
+    {
+      "section_name": "Methods",
+      "total": 209,
+      "errors": 35,
+      "error_rate": 0.1675
+    },
+    {
+      "section_name": "DISCUSSION",
+      "total": 171,
+      "errors": 41,
+      "error_rate": 0.2398
+    },
+    {
+      "section_name": "Results",
+      "total": 149,
+      "errors": 42,
+      "error_rate": 0.2819
+    },
+    {
+      "section_name": "4. Discussion",
+      "total": 94,
+      "errors": 22,
+      "error_rate": 0.234
+    },
+    {
+      "section_name": "METHODS",
+      "total": 77,
+      "errors": 9,
+      "error_rate": 0.1169
+    },
+    {
+      "section_name": "Unknown",
+      "total": 66,
+      "errors": 24,
+      "error_rate": 0.3636
+    },
+    {
+      "section_name": "RESULTS",
+      "total": 54,
+      "errors": 15,
+      "error_rate": 0.2778
+    },
+    {
+      "section_name": "Introduction",
+      "total": 39,
+      "errors": 5,
+      "error_rate": 0.1282
+    },
+    {
+      "section_name": "Results and discussion",
+      "total": 28,
+      "errors": 7,
+      "error_rate": 0.25
+    }
+  ],
+  "examples": [
+    {
+      "rank": 1,
+      "id": "c66c9827bd257b3e015caa0bf89220090cc5cf04>69737fca5af839045f9ddc1433d416c664dc5ce3",
+      "text": "In further contrast to the results of Brown et al. (2008, 2009), a recent magnetoencephalography study (Miyaji et al. 2014) showed a more inferior central sulcus activation related to laryngeal (arytenoid) airpuff stimulation (visually similar to that evoked by tongue movement in Meier et al.‚Ä¶",
+      "section_name": "Discussion",
+      "true_label": "background",
+      "pred_label": "result",
+      "error_pair": "background -> result",
+      "confidence": 0.9792,
+      "probabilities": {
+        "background": 0.0156,
+        "method": 0.0052,
+        "result": 0.9792
+      },
+      "analysis_tr": "Önceki çalışmanın bulgusundan bahsedilmesi modelde sonuç karşılaştırması ('result') algısı yaratmış; ancak cümle yazarın kendi deneysel kıyaslamasını değil bağlamı aktarmaktadır. Dikkat çeken anahtar ipuçları: 'similar'.",
+      "analysis_en": "Reporting a prior study's finding triggered a 'result' prediction, even though the sentence presents background context rather than comparing the authors' own results. Notable lexical cues: 'similar'."
+    },
+    {
+      "rank": 2,
+      "id": "ee48a0550373ade1e5c36bcc12b80bc443d11f71>75129f02053b70b5b5a4313955b9756f002369ba",
+      "text": "Other authors (Moayeri et al., 2007) compared the monozygotic twinning rate after blastocyst transfer with previously published results from the same institute (Milki et al.",
+      "section_name": "Discussion",
+      "true_label": "background",
+      "pred_label": "result",
+      "error_pair": "background -> result",
+      "confidence": 0.9768,
+      "probabilities": {
+        "background": 0.0117,
+        "method": 0.0115,
+        "result": 0.9768
+      },
+      "analysis_tr": "Önceki çalışmanın bulgusundan bahsedilmesi modelde sonuç karşılaştırması ('result') algısı yaratmış; ancak cümle yazarın kendi deneysel kıyaslamasını değil bağlamı aktarmaktadır. Dikkat çeken anahtar ipuçları: 'previous', 'compared'.",
+      "analysis_en": "Reporting a prior study's finding triggered a 'result' prediction, even though the sentence presents background context rather than comparing the authors' own results. Notable lexical cues: 'previous', 'compared'."
+    },
+    {
+      "rank": 3,
+      "id": "45113b44d1e1f39d7d0b1f77c2ff7e0b30189146>98a2143e3343588bd48ed6f590471da3b45a6888",
+      "text": "Similar results between Gla-300 and Gla-100 were also found in other glycaemic response parameters, including laboratory-measured FPG and the percentage of participants meeting HbA1c and FPG targets, as reported in other EDITION studies [15‚Äì19]; however, between-treatment differences were observed in average pre-dinner, as well as in post-dinner and bedtime SMPG.",
+      "section_name": "Discussion",
+      "true_label": "background",
+      "pred_label": "result",
+      "error_pair": "background -> result",
+      "confidence": 0.9629,
+      "probabilities": {
+        "background": 0.0105,
+        "method": 0.0266,
+        "result": 0.9629
+      },
+      "analysis_tr": "Önceki çalışmanın bulgusundan bahsedilmesi modelde sonuç karşılaştırması ('result') algısı yaratmış; ancak cümle yazarın kendi deneysel kıyaslamasını değil bağlamı aktarmaktadır. Dikkat çeken anahtar ipuçları: 'similar'.",
+      "analysis_en": "Reporting a prior study's finding triggered a 'result' prediction, even though the sentence presents background context rather than comparing the authors' own results. Notable lexical cues: 'similar'."
+    },
+    {
+      "rank": 4,
+      "id": "d1b234bd5c068520892bf5e3c540af7d03b896dc>6aa5e03b8d8bd403c4fe9fb40179cc5e55e98ead",
+      "text": "This result deal with results observed for carrot, where DcSERK expression is characteristic of embryogenic development up to the globular stage and stopped thereafter [17].",
+      "section_name": "Discussion",
+      "true_label": "background",
+      "pred_label": "result",
+      "error_pair": "background -> result",
+      "confidence": 0.9607,
+      "probabilities": {
+        "background": 0.0321,
+        "method": 0.0073,
+        "result": 0.9607
+      },
+      "analysis_tr": "Önceki çalışmanın bulgusundan bahsedilmesi modelde sonuç karşılaştırması ('result') algısı yaratmış; ancak cümle yazarın kendi deneysel kıyaslamasını değil bağlamı aktarmaktadır.",
+      "analysis_en": "Reporting a prior study's finding triggered a 'result' prediction, even though the sentence presents background context rather than comparing the authors' own results."
+    },
+    {
+      "rank": 5,
+      "id": "27ea0aa5f8d3e1dc7c449aceef59524dd32307b5>21cc7a2a24c33fe78ab21acf5ea2d548fa11b0d3",
+      "text": "Individual data points were collated from published studies [17, 45] together with the results from previously unpublished studies in our laboratory.",
+      "section_name": "Unknown",
+      "true_label": "method",
+      "pred_label": "result",
+      "error_pair": "method -> result",
+      "confidence": 0.9469,
+      "probabilities": {
+        "background": 0.0156,
+        "method": 0.0375,
+        "result": 0.9469
+      },
+      "analysis_tr": "Deneysel değerlendirme veya metrik bağlamı nedeniyle model yöntem atfını sonuç karşılaştırması ('result') ile karıştırmıştır (bölüm: 'Unknown'). Dikkat çeken anahtar ipuçları: 'previous'.",
+      "analysis_en": "Evaluation terminology or quantitative framing caused the model to confuse a methodological reference with a result comparison (section: 'Unknown'). Notable lexical cues: 'previous'."
+    },
+    {
+      "rank": 6,
+      "id": "926731204d4d32ce5d12be2e1ac7474aaebe721f>9c6804cc6aab8225db7cadcb1d017acc1870fb1b",
+      "text": "Compared with Caucasians, Asians are generally smaller [29], however waist circumference results from the present study contradict this expectation.",
+      "section_name": "Discussion",
+      "true_label": "background",
+      "pred_label": "result",
+      "error_pair": "background -> result",
+      "confidence": 0.9451,
+      "probabilities": {
+        "background": 0.0328,
+        "method": 0.022,
+        "result": 0.9451
+      },
+      "analysis_tr": "Önceki çalışmanın bulgusundan bahsedilmesi modelde sonuç karşılaştırması ('result') algısı yaratmış; ancak cümle yazarın kendi deneysel kıyaslamasını değil bağlamı aktarmaktadır. Dikkat çeken anahtar ipuçları: 'compared'.",
+      "analysis_en": "Reporting a prior study's finding triggered a 'result' prediction, even though the sentence presents background context rather than comparing the authors' own results. Notable lexical cues: 'compared'."
+    },
+    {
+      "rank": 7,
+      "id": "42a89527ac12ec8bf399ce4d9b3ea6bc9511f169>0050c60dbc6724e509565749e29f476956393a2f",
+      "text": "Previous analyses of the dataset have been conducted using the SIMVIS system [8], which also implements the proposed architecture (see Section 5).",
+      "section_name": "4 EVALUATION",
+      "true_label": "background",
+      "pred_label": "method",
+      "error_pair": "background -> method",
+      "confidence": 0.9423,
+      "probabilities": {
+        "background": 0.014,
+        "method": 0.9423,
+        "result": 0.0436
+      },
+      "analysis_tr": "Cümlede yöntem/araç çağrıştıran ifadeler geçtiği için model bunu 'method' olarak yorumlamış; ancak atıf ('4 EVALUATION' bölümünde) aslında kavramsal arka plan bilgisi sunmaktadır. Dikkat çeken anahtar ipuçları: 'using', 'previous'.",
+      "analysis_en": "Lexical cues associated with tools or techniques led the model to predict 'method', whereas the citation (in section '4 EVALUATION') primarily introduces background context. Notable lexical cues: 'using', 'previous'."
+    },
+    {
+      "rank": 8,
+      "id": "97e2b13cb35d9d69ec82979326a41f977c435da0>8435e2b9e4dd4f54696a370464bcec819a842f4c",
+      "text": "[18] in the study of cluster ensembles, classes revealed in the corresponding microarray experiments are used as a reference partition, to which a clustering can be compared to judge its quality, using the validity index of Normalized Mutual Information (NMI ∈ [0, 1]; [31]).",
+      "section_name": "Performance evaluation",
+      "true_label": "background",
+      "pred_label": "method",
+      "error_pair": "background -> method",
+      "confidence": 0.9249,
+      "probabilities": {
+        "background": 0.0258,
+        "method": 0.9249,
+        "result": 0.0493
+      },
+      "analysis_tr": "Cümlede yöntem/araç çağrıştıran ifadeler geçtiği için model bunu 'method' olarak yorumlamış; ancak atıf ('Performance evaluation' bölümünde) aslında kavramsal arka plan bilgisi sunmaktadır. Dikkat çeken anahtar ipuçları: 'using', 'used', 'compared'.",
+      "analysis_en": "Lexical cues associated with tools or techniques led the model to predict 'method', whereas the citation (in section 'Performance evaluation') primarily introduces background context. Notable lexical cues: 'using', 'used', 'compared'."
+    },
+    {
+      "rank": 9,
+      "id": "955c6c8eb1a9330d4fca62ed2ecf433f6c315a23>8797b68a8992035d7a3e4babfdae9665b8087377",
+      "text": "However, for the experiments presented here, we made the decision to use SNR without signal and estimate normalisation, and hence the results will appear different from related results that we previously reported [43], [44], where we performed signal normalisation.",
+      "section_name": "3.1.1 Numerical Experiments",
+      "true_label": "method",
+      "pred_label": "result",
+      "error_pair": "method -> result",
+      "confidence": 0.9084,
+      "probabilities": {
+        "background": 0.0276,
+        "method": 0.064,
+        "result": 0.9084
+      },
+      "analysis_tr": "Deneysel değerlendirme veya metrik bağlamı nedeniyle model yöntem atfını sonuç karşılaştırması ('result') ile karıştırmıştır (bölüm: '3.1.1 Numerical Experiments'). Dikkat çeken anahtar ipuçları: 'previous'.",
+      "analysis_en": "Evaluation terminology or quantitative framing caused the model to confuse a methodological reference with a result comparison (section: '3.1.1 Numerical Experiments'). Notable lexical cues: 'previous'."
+    },
+    {
+      "rank": 10,
+      "id": "98fa4521dc74f8c295be47eec711215413dce94d>4e4141b273c90a0650a26f8ce0598910100a22da",
+      "text": "It is estimated that 30 to 40% of samples described in the literature [18,25] are above the",
+      "section_name": "RESULTS AND DISCUSSION",
+      "true_label": "background",
+      "pred_label": "method",
+      "error_pair": "background -> method",
+      "confidence": 0.8965,
+      "probabilities": {
+        "background": 0.0756,
+        "method": 0.8965,
+        "result": 0.0279
+      },
+      "analysis_tr": "Cümlede yöntem/araç çağrıştıran ifadeler geçtiği için model bunu 'method' olarak yorumlamış; ancak atıf ('RESULTS AND DISCUSSION' bölümünde) aslında kavramsal arka plan bilgisi sunmaktadır.",
+      "analysis_en": "Lexical cues associated with tools or techniques led the model to predict 'method', whereas the citation (in section 'RESULTS AND DISCUSSION') primarily introduces background context."
+    },
+    {
+      "rank": 11,
+      "id": "662839eced9b6ff485d19dfb23907caec659ee46>346dcb3d95f741b3b6adfcf771428d32e5d6aa83",
+      "text": "As reported in [31], SPGraph and MPGraph outperform SVM, thus here we donot report the results of SVM.",
+      "section_name": "2.2. Methodology",
+      "true_label": "method",
+      "pred_label": "result",
+      "error_pair": "method -> result",
+      "confidence": 0.8508,
+      "probabilities": {
+        "background": 0.0897,
+        "method": 0.0596,
+        "result": 0.8508
+      },
+      "analysis_tr": "Deneysel değerlendirme veya metrik bağlamı nedeniyle model yöntem atfını sonuç karşılaştırması ('result') ile karıştırmıştır (bölüm: '2.2. Methodology'). Dikkat çeken anahtar ipuçları: 'outperform'.",
+      "analysis_en": "Evaluation terminology or quantitative framing caused the model to confuse a methodological reference with a result comparison (section: '2.2. Methodology'). Notable lexical cues: 'outperform'."
+    },
+    {
+      "rank": 12,
+      "id": "e2e0e45d0dd5e60d00bfa32d7ebc75b394b660f5>5fb960612d807f6342e76bb6103ac98c77f6caa9",
+      "text": "…allopathic effects of root exudates due to its high capacity to absorb organic compounds, which could thus alleviate the negative effects of allelochemicals and differentiate between their effect and that of resource depletion by neighbours (Callaway and Aschehoug 2000; Inderjit and Callaway 2003).",
+      "section_name": "Methods",
+      "true_label": "method",
+      "pred_label": "background",
+      "error_pair": "method -> background",
+      "confidence": 0.8299,
+      "probabilities": {
+        "background": 0.8299,
+        "method": 0.113,
+        "result": 0.057
+      },
+      "analysis_tr": "Yöntem kullanımı dolaylı veya betimleyici bir dille ifade edildiğinden model bunu genel literatür özeti ('background') sanmıştır (bölüm: 'Methods').",
+      "analysis_en": "Because methodological adoption is phrased descriptively rather than with explicit procedural verbs ('using', 'following'), the model treated it as general background (section: 'Methods')."
+    },
+    {
+      "rank": 13,
+      "id": "fd99a37350fd5a02aea0a71209e8de686b26ea13>666d97bc82c3fda123862290ec2971ac8fcb5a87",
+      "text": "Specifically, larval mortality is very high and positively correlated with egg size when eggs are laid on seeds of P. florida due in large part to defences on the seed coat (larvae die while trying to penetrate the seed) (Fox & Mousseau, 1996; Fox et al., 2001).",
+      "section_name": "Methods",
+      "true_label": "method",
+      "pred_label": "background",
+      "error_pair": "method -> background",
+      "confidence": 0.8264,
+      "probabilities": {
+        "background": 0.8264,
+        "method": 0.0907,
+        "result": 0.0829
+      },
+      "analysis_tr": "Yöntem kullanımı dolaylı veya betimleyici bir dille ifade edildiğinden model bunu genel literatür özeti ('background') sanmıştır (bölüm: 'Methods').",
+      "analysis_en": "Because methodological adoption is phrased descriptively rather than with explicit procedural verbs ('using', 'following'), the model treated it as general background (section: 'Methods')."
+    },
+    {
+      "rank": 14,
+      "id": "9cfd51a892b488c33f849ab5b6d5a7b75bc33d1b>e8d2c46176ad0a9bf203adde5216c5c13606bfb5",
+      "text": "Furthermore, SelM knock-down resulted in decreased cell viability and increased ROS, further demonstrating the functional importance of SelM in preventing oxidative stress [12].",
+      "section_name": "1. Introduction",
+      "true_label": "method",
+      "pred_label": "background",
+      "error_pair": "method -> background",
+      "confidence": 0.8206,
+      "probabilities": {
+        "background": 0.8206,
+        "method": 0.0994,
+        "result": 0.08
+      },
+      "analysis_tr": "Yöntem kullanımı dolaylı veya betimleyici bir dille ifade edildiğinden model bunu genel literatür özeti ('background') sanmıştır (bölüm: '1. Introduction').",
+      "analysis_en": "Because methodological adoption is phrased descriptively rather than with explicit procedural verbs ('using', 'following'), the model treated it as general background (section: '1. Introduction')."
+    },
+    {
+      "rank": 15,
+      "id": "a29e14ac967aef73b77c88266d4e36787414a3cf>857f95e38457a6c174c269b0917332adcd9feee8",
+      "text": "Interestingly, however, we did not observe an increase in the phosphorylation of Foxo transcription factors, which have been shown to induce atrogin-1, causing atrophy [33].",
+      "section_name": "4. Discussion",
+      "true_label": "result",
+      "pred_label": "background",
+      "error_pair": "result -> background",
+      "confidence": 0.82,
+      "probabilities": {
+        "background": 0.82,
+        "method": 0.0908,
+        "result": 0.0892
+      },
+      "analysis_tr": "Sonuç karşılaştırması örtük bir ifadeyle yapıldığı için model bulgu kıyası yerine arka plan atfı ('background') tahmin etmiştir (bölüm: '4. Discussion'). Dikkat çeken anahtar ipuçları: 'using'.",
+      "analysis_en": "The empirical comparison is stated implicitly without overt contrast markers, causing the model to classify it as background literature (section: '4. Discussion'). Notable lexical cues: 'using'."
+    },
+    {
+      "rank": 16,
+      "id": "fdb14ef77dec4befcf0f4b70c302c6c1b737b874>5d973cf56cb9430d93c380fbe5d4b189a4d1a3c8",
+      "text": "Our findings agree with those of Skaf et al.,13 who created a profile of the RNFL using eight concentric circles around the ONH using StratusOCT.",
+      "section_name": "DISCUSSION",
+      "true_label": "result",
+      "pred_label": "method",
+      "error_pair": "result -> method",
+      "confidence": 0.8,
+      "probabilities": {
+        "background": 0.0481,
+        "method": 0.8,
+        "result": 0.1519
+      },
+      "analysis_tr": "Karşılaştırma yapılan yaklaşımın adı veya deney düzeneği öne çıktığından model bunu sonuç kıyası yerine yöntem kullanımı ('method') olarak etiketlemiştir (bölüm: 'DISCUSSION'). Dikkat çeken anahtar ipuçları: 'using'.",
+      "analysis_en": "Prominent mention of a baseline technique or experimental setup steered the model toward 'method' instead of recognizing the result comparison (section: 'DISCUSSION'). Notable lexical cues: 'using'."
+    },
+    {
+      "rank": 17,
+      "id": "7e1a854c5074e34e9a9bc0373ff718934cb8e54b>81fa98262efca72ac92ef02385b4ce5d42e63d87",
+      "text": "The mean firing rate of the pFSIs ( 6 spikes/s), although on first reflection seems low, is faster than that observed in histologically identified FSIs recorded under ketamine anesthesia (Mallet et al., 2005) and within the range seen in the awake animal (Berke et al., 2004).",
+      "section_name": "Results",
+      "true_label": "result",
+      "pred_label": "background",
+      "error_pair": "result -> background",
+      "confidence": 0.7596,
+      "probabilities": {
+        "background": 0.7596,
+        "method": 0.0846,
+        "result": 0.1558
+      },
+      "analysis_tr": "Sonuç karşılaştırması örtük bir ifadeyle yapıldığı için model bulgu kıyası yerine arka plan atfı ('background') tahmin etmiştir (bölüm: 'Results').",
+      "analysis_en": "The empirical comparison is stated implicitly without overt contrast markers, causing the model to classify it as background literature (section: 'Results')."
+    },
+    {
+      "rank": 18,
+      "id": "0e820dadc052a42cc5178a9a75d569c506454601>None",
+      "text": "Compared to the respondents of four years ago, the students surveyed here were more confident with their ability to define LGBT terminology, more confident of their ability to provide quality care to LGBT patients, and among LGBT respondents, were more likely to disclose their sexual orientation [24].",
+      "section_name": "Discussion",
+      "true_label": "result",
+      "pred_label": "background",
+      "error_pair": "result -> background",
+      "confidence": 0.74,
+      "probabilities": {
+        "background": 0.74,
+        "method": 0.1116,
+        "result": 0.1485
+      },
+      "analysis_tr": "Sonuç karşılaştırması örtük bir ifadeyle yapıldığı için model bulgu kıyası yerine arka plan atfı ('background') tahmin etmiştir (bölüm: 'Discussion'). Dikkat çeken anahtar ipuçları: 'compared'.",
+      "analysis_en": "The empirical comparison is stated implicitly without overt contrast markers, causing the model to classify it as background literature (section: 'Discussion'). Notable lexical cues: 'compared'."
+    },
+    {
+      "rank": 19,
+      "id": "d6cab73b17e5f6fa0ddaa3e65aa4755fe0c64d3d>9e4291de6cdce8e6f247effa308d72e2ec3f6122",
+      "text": "This model also outperformed a logistic regression model recently proposed by Malhotra et al. (2017), where choice was predicted by evidence difference and time (AIC: 17582, BIC: 17920).",
+      "section_name": "Computational modelling",
+      "true_label": "result",
+      "pred_label": "method",
+      "error_pair": "result -> method",
+      "confidence": 0.7035,
+      "probabilities": {
+        "background": 0.224,
+        "method": 0.7035,
+        "result": 0.0725
+      },
+      "analysis_tr": "Karşılaştırma yapılan yaklaşımın adı veya deney düzeneği öne çıktığından model bunu sonuç kıyası yerine yöntem kullanımı ('method') olarak etiketlemiştir (bölüm: 'Computational modelling'). Dikkat çeken anahtar ipuçları: 'outperform'.",
+      "analysis_en": "Prominent mention of a baseline technique or experimental setup steered the model toward 'method' instead of recognizing the result comparison (section: 'Computational modelling'). Notable lexical cues: 'outperform'."
+    },
+    {
+      "rank": 20,
+      "id": "1ef8feae8963ffd661e7d6511f747abfed070d1e>d8e1d9b7e7a3275a03b521b45a271c22b0f6b8b8",
+      "text": "All except the promoter region were determined to be significant by MACS.22 These 3 significant RUNX1-binding regions are in agreement with recently published RUNX1 ChIP-seq data using murine HSPC lines.31 The binding of RUNX1 to these regions was confirmed using ChIP-qPCR (Figure 2H).",
+      "section_name": "Results",
+      "true_label": "result",
+      "pred_label": "method",
+      "error_pair": "result -> method",
+      "confidence": 0.7022,
+      "probabilities": {
+        "background": 0.1043,
+        "method": 0.7022,
+        "result": 0.1935
+      },
+      "analysis_tr": "Karşılaştırma yapılan yaklaşımın adı veya deney düzeneği öne çıktığından model bunu sonuç kıyası yerine yöntem kullanımı ('method') olarak etiketlemiştir (bölüm: 'Results'). Dikkat çeken anahtar ipuçları: 'using'.",
+      "analysis_en": "Prominent mention of a baseline technique or experimental setup steered the model toward 'method' instead of recognizing the result comparison (section: 'Results'). Notable lexical cues: 'using'."
+    }
+  ]
+}

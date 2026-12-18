@@ -8,7 +8,6 @@ DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
 MODELS_DIR = PROJECT_ROOT / "models"
-SCIBERT_MODEL_DIR = MODELS_DIR / "scibert_scicite"
 TFIDF_MODEL_PATH = MODELS_DIR / "tfidf_lr.joblib"
 MAJORITY_MODEL_PATH = MODELS_DIR / "majority_baseline.joblib"
 RESULTS_DIR = PROJECT_ROOT / "results"
@@ -87,20 +86,10 @@ LABEL_META = {
     },
 }
 
-# Pretrained Transformer checkpoint
-SCIBERT_CHECKPOINT = "allenai/scibert_scivocab_uncased"
-
-# Public GitHub Release asset URL for cloud auto-download of fine-tuned SciBERT weights
-SCIBERT_RELEASE_URL = (
-    "https://github.com/ismailbugra1/dogal_dil_isleme/releases/download/v1.0/scibert_scicite.zip"
-)
-
-# Default training hyperparameters (tuned for 4GB+ GPU and CPU fallback)
-DEFAULT_MAX_LENGTH = 160
-DEFAULT_BATCH_SIZE = 16
-DEFAULT_EPOCHS = 3
-DEFAULT_LR = 2e-5
-DEFAULT_WEIGHT_DECAY = 0.01
+# TF-IDF + Logistic Regression hyperparameters
+TFIDF_MAX_FEATURES = 10000
+TFIDF_NGRAM_RANGE = (1, 2)
+LR_MAX_ITER = 1000
 
 
 def ensure_directories() -> None:

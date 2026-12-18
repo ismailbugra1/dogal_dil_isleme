@@ -1,9 +1,10 @@
 """Evaluation metrics, publication-grade plots, and error analysis for SciCite.
 
 Reads `results/test_predictions.parquet` and `results/dataset_stats.json`,
-computes Accuracy, Macro F1, Weighted F1, and per-class Precision/Recall/F1,
-saves `results/metrics.json`, generates four 300-DPI figures in `results/figures/`,
-and exports structured error analysis (`results/error_analysis.json`).
+computes Accuracy, Macro F1, Weighted F1, and per-class Precision/Recall/F1
+for Majority Baseline and TF-IDF + Logistic Regression, saves `results/metrics.json`,
+generates three 300-DPI figures in `results/figures/`, and exports structured
+TF-IDF + LR error analysis (`results/error_analysis.json`).
 """
 
 from __future__ import annotations
@@ -49,7 +50,6 @@ logger = logging.getLogger("scicite.analysis")
 MODEL_SPECS = [
     ("majority", "majority_pred", "Majority Class (Dummy)"),
     ("tfidf_lr", "tfidf_pred", "TF-IDF + Logistic Regression"),
-    ("scibert", "scibert_pred", "SciBERT (Fine-Tuned)"),
 ]
 
 
@@ -157,7 +157,6 @@ def plot_class_distribution(stats: dict) -> None:
     ax1.set_ylim(0, max(stats["splits"]["train"]["class_counts"].values()) * 1.16)
     ax1.grid(axis="x", visible=False)
 
-    # Right panel: overall share horizontal bar
     overall_pcts = [stats["overall_distribution"]["percentages"][lbl] for lbl in LABELS]
     overall_cnts = [stats["overall_distribution"]["counts"][lbl] for lbl in LABELS]
     y_pos = np.arange(len(LABELS))
@@ -203,28 +202,28 @@ def plot_class_distribution(stats: dict) -> None:
 
 
 def plot_model_comparison(metrics: dict) -> None:
-    """Save `results/figures/model_comparison.png`."""
+    """Save `results/figures/model_comparison.png` (Majority vs TF-IDF + LR)."""
     _configure_plot_style()
     models = metrics["models"]
-    model_keys = ["majority", "tfidf_lr", "scibert"]
-    model_names = ["Majority\n(Dummy)", "TF-IDF +\nLogReg", "SciBERT\n(Fine-Tuned)"]
-    model_colors = ["#94A3B8", "#3B82F6", "#10B981"]
+    model_keys = ["majority", "tfidf_lr"]
+    model_names = ["Majority Class (Dummy)", "TF-IDF + Logistic Regression"]
+    model_colors = ["#94A3B8", "#3B82F6"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.8), gridspec_kw={"wspace": 0.22})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.6), gridspec_kw={"wspace": 0.22})
 
-    # Left panel: Overall Accuracy / Macro F1 / Weighted F1
     metric_keys = ["accuracy", "macro_f1", "weighted_f1"]
     metric_labels = ["Accuracy", "Macro F1", "Weighted F1"]
     x = np.arange(len(metric_keys))
-    width = 0.25
+    width = 0.34
 
     for idx, (m_key, m_name, color) in enumerate(zip(model_keys, model_names, model_colors)):
         vals = [models[m_key][mk] * 100.0 for mk in metric_keys]
+        offset = (idx - 0.5) * width
         bars = ax1.bar(
-            x + (idx - 1) * width,
+            x + offset,
             vals,
             width=width,
-            label=m_name.replace("\n", " "),
+            label=m_name,
             color=color,
             edgecolor="white",
             linewidth=0.8,
@@ -232,11 +231,11 @@ def plot_model_comparison(metrics: dict) -> None:
         for bar, val in zip(bars, vals):
             ax1.text(
                 bar.get_x() + bar.get_width() / 2,
-                bar.get_height() + 1.3,
+                bar.get_height() + 1.4,
                 f"{val:.1f}%",
                 ha="center",
                 va="bottom",
-                fontsize=8.5,
+                fontsize=9,
                 fontweight="bold",
                 color="#1E293B",
             )
@@ -244,19 +243,19 @@ def plot_model_comparison(metrics: dict) -> None:
     ax1.set_xticks(x)
     ax1.set_xticklabels(metric_labels)
     ax1.set_ylabel("Score (%)")
-    ax1.set_ylim(0, 108)
+    ax1.set_ylim(0, 100)
     ax1.set_title("Overall Test Performance Comparison", pad=10)
     ax1.grid(axis="x", visible=False)
 
-    # Right panel: Per-Class F1 comparison
     x2 = np.arange(len(LABELS))
     for idx, (m_key, m_name, color) in enumerate(zip(model_keys, model_names, model_colors)):
         vals = [models[m_key]["per_class"][lbl]["f1"] * 100.0 for lbl in LABELS]
+        offset = (idx - 0.5) * width
         bars = ax2.bar(
-            x2 + (idx - 1) * width,
+            x2 + offset,
             vals,
             width=width,
-            label=m_name.replace("\n", " "),
+            label=m_name,
             color=color,
             edgecolor="white",
             linewidth=0.8,
@@ -264,11 +263,11 @@ def plot_model_comparison(metrics: dict) -> None:
         for bar, val in zip(bars, vals):
             ax2.text(
                 bar.get_x() + bar.get_width() / 2,
-                bar.get_height() + 1.3,
+                bar.get_height() + 1.4,
                 f"{val:.1f}%",
                 ha="center",
                 va="bottom",
-                fontsize=8.5,
+                fontsize=9,
                 fontweight="bold",
                 color="#1E293B",
             )
@@ -278,7 +277,7 @@ def plot_model_comparison(metrics: dict) -> None:
         [f"{LABEL_META[lbl]['en']}\n({LABEL_META[lbl]['tr']})" for lbl in LABELS]
     )
     ax2.set_ylabel("F1 Score (%)")
-    ax2.set_ylim(0, 108)
+    ax2.set_ylim(0, 100)
     ax2.set_title("Per-Class F1 Score Comparison", pad=10)
     ax2.grid(axis="x", visible=False)
 
@@ -288,7 +287,7 @@ def plot_model_comparison(metrics: dict) -> None:
         labels_leg,
         loc="upper center",
         bbox_to_anchor=(0.5, 0.965),
-        ncol=3,
+        ncol=2,
         frameon=True,
         facecolor="white",
         edgecolor="#CBD5E1",
@@ -296,7 +295,7 @@ def plot_model_comparison(metrics: dict) -> None:
     )
 
     fig.suptitle(
-        "SciCite Test Set — Model Benchmark (Majority vs TF-IDF+LR vs SciBERT)",
+        "SciCite Test Set — Model Benchmark (Majority Class vs TF-IDF + Logistic Regression)",
         fontsize=14,
         fontweight="bold",
         y=1.03,
@@ -408,8 +407,21 @@ def _generate_bilingual_error_note(
         ),
     )
 
-    # Enrich with concrete surface cue observation if present
-    cues = [w for w in ("using", "used", "method", "algorithm", "similar", "consistent", "outperform", "previous", "compared") if w in low]
+    cues = [
+        w
+        for w in (
+            "using",
+            "used",
+            "method",
+            "algorithm",
+            "similar",
+            "consistent",
+            "outperform",
+            "previous",
+            "compared",
+        )
+        if w in low
+    ]
     if cues:
         cue_str = ", ".join(f"'{c}'" for c in cues[:3])
         note_tr += f" Dikkat çeken anahtar ipuçları: {cue_str}."
@@ -419,26 +431,17 @@ def _generate_bilingual_error_note(
 
 
 def build_error_analysis(pred_df: pd.DataFrame, top_n: int = 20) -> dict:
-    """Extract top misclassified SciBERT examples and aggregate error statistics."""
-    errors_df = pred_df[pred_df["label_id"] != pred_df["scibert_pred"]].copy()
+    """Extract top misclassified TF-IDF + LR examples and aggregate error statistics."""
+    errors_df = pred_df[pred_df["label_id"] != pred_df["tfidf_pred"]].copy()
     errors_df["true_label"] = errors_df["label_id"].map(ID2LABEL)
-    errors_df["pred_label"] = errors_df["scibert_pred"].map(ID2LABEL)
-    errors_df["tfidf_pred_label"] = errors_df["tfidf_pred"].map(ID2LABEL)
+    errors_df["pred_label"] = errors_df["tfidf_pred"].map(ID2LABEL)
     errors_df["error_pair"] = errors_df["true_label"] + " -> " + errors_df["pred_label"]
 
-    def _row_conf(row, prefix: str, pred_col: str) -> float:
-        lbl = ID2LABEL[int(row[pred_col])]
-        return float(row[f"{prefix}_prob_{lbl}"])
+    errors_df["confidence"] = [
+        float(row[f"tfidf_prob_{ID2LABEL[int(row['tfidf_pred'])]}"])
+        for _, row in errors_df.iterrows()
+    ]
 
-    errors_df["confidence"] = errors_df.apply(
-        lambda r: _row_conf(r, "scibert", "scibert_pred"), axis=1
-    )
-    errors_df["tfidf_confidence"] = errors_df.apply(
-        lambda r: _row_conf(r, "tfidf", "tfidf_pred"), axis=1
-    )
-    errors_df["tfidf_correct"] = errors_df["tfidf_pred"] == errors_df["label_id"]
-
-    # Aggregate confusion pair counts
     pair_counts = Counter(errors_df["error_pair"].tolist())
     section_totals = pred_df["section_name"].value_counts()
     section_errors = errors_df["section_name"].value_counts()
@@ -454,11 +457,9 @@ def build_error_analysis(pred_df: pd.DataFrame, top_n: int = 20) -> dict:
             }
         )
 
-    # Select top_n diverse yet high-confidence notable errors across all error pairs
     selected_rows = []
     used_indices = set()
 
-    # First ensure every existing error pair is represented (up to 3 high-confidence examples each)
     for pair, _ in pair_counts.most_common():
         sub = errors_df[errors_df["error_pair"] == pair].sort_values(
             "confidence", ascending=False
@@ -468,7 +469,6 @@ def build_error_analysis(pred_df: pd.DataFrame, top_n: int = 20) -> dict:
                 selected_rows.append(row)
                 used_indices.add(idx)
 
-    # Fill remaining slots up to top_n with highest-confidence remaining errors
     remaining = errors_df.drop(index=list(used_indices), errors="ignore").sort_values(
         "confidence", ascending=False
     )
@@ -478,7 +478,6 @@ def build_error_analysis(pred_df: pd.DataFrame, top_n: int = 20) -> dict:
         selected_rows.append(row)
         used_indices.add(idx)
 
-    # Sort final selected examples by confidence descending
     selected_rows.sort(key=lambda r: float(r["confidence"]), reverse=True)
 
     examples = []
@@ -501,22 +500,18 @@ def build_error_analysis(pred_df: pd.DataFrame, top_n: int = 20) -> dict:
                 "error_pair": str(row["error_pair"]),
                 "confidence": round(float(row["confidence"]), 4),
                 "probabilities": {
-                    lbl: round(float(row[f"scibert_prob_{lbl}"]), 4) for lbl in LABELS
+                    lbl: round(float(row[f"tfidf_prob_{lbl}"]), 4) for lbl in LABELS
                 },
-                "tfidf_pred": str(row["tfidf_pred_label"]),
-                "tfidf_confidence": round(float(row["tfidf_confidence"]), 4),
-                "tfidf_correct": bool(row["tfidf_correct"]),
                 "analysis_tr": note_tr,
                 "analysis_en": note_en,
             }
         )
 
     return {
-        "model_analyzed": "scibert",
+        "model_analyzed": "tfidf_lr",
         "total_test_samples": int(len(pred_df)),
         "total_errors": int(len(errors_df)),
         "error_rate": round(len(errors_df) / len(pred_df), 4) if len(pred_df) else 0.0,
-        "tfidf_correct_on_scibert_errors": int(errors_df["tfidf_correct"].sum()),
         "confusion_pairs": dict(pair_counts.most_common()),
         "section_breakdown": section_breakdown,
         "examples": examples,
@@ -524,7 +519,7 @@ def build_error_analysis(pred_df: pd.DataFrame, top_n: int = 20) -> dict:
 
 
 def run_full_analysis() -> dict:
-    """Compute metrics, generate all 4 figures, and write error analysis JSON."""
+    """Compute metrics, generate all 3 figures, and write error analysis JSON."""
     ensure_directories()
 
     if not PREDICTIONS_PATH.exists():
@@ -552,16 +547,16 @@ def run_full_analysis() -> dict:
         "labels": LABELS,
         "models": models_metrics,
         "improvements": {
-            "scibert_vs_tfidf_macro_f1_pp": round(
-                (models_metrics["scibert"]["macro_f1"] - models_metrics["tfidf_lr"]["macro_f1"]) * 100.0,
+            "tfidf_vs_majority_macro_f1_pp": round(
+                (models_metrics["tfidf_lr"]["macro_f1"] - models_metrics["majority"]["macro_f1"]) * 100.0,
                 2,
             ),
-            "scibert_vs_majority_macro_f1_pp": round(
-                (models_metrics["scibert"]["macro_f1"] - models_metrics["majority"]["macro_f1"]) * 100.0,
+            "tfidf_vs_majority_accuracy_pp": round(
+                (models_metrics["tfidf_lr"]["accuracy"] - models_metrics["majority"]["accuracy"]) * 100.0,
                 2,
             ),
-            "scibert_vs_tfidf_accuracy_pp": round(
-                (models_metrics["scibert"]["accuracy"] - models_metrics["tfidf_lr"]["accuracy"]) * 100.0,
+            "tfidf_vs_majority_weighted_f1_pp": round(
+                (models_metrics["tfidf_lr"]["weighted_f1"] - models_metrics["majority"]["weighted_f1"]) * 100.0,
                 2,
             ),
         },
@@ -573,7 +568,6 @@ def run_full_analysis() -> dict:
     )
     logger.info("Saved evaluation metrics -> %s", METRICS_PATH)
 
-    # Generate all 4 publication-grade figures
     plot_class_distribution(stats)
     plot_model_comparison(metrics_payload)
     plot_confusion_matrix(
@@ -582,21 +576,13 @@ def run_full_analysis() -> dict:
         out_filename="confusion_matrix_tfidf.png",
         cmap="Blues",
     )
-    plot_confusion_matrix(
-        models_metrics["scibert"]["confusion_matrix"],
-        title="Confusion Matrix — SciBERT (Fine-Tuned)",
-        out_filename="confusion_matrix_scibert.png",
-        cmap="Greens",
-    )
 
-    # Export structured error analysis
     error_payload = build_error_analysis(pred_df, top_n=20)
     ERROR_ANALYSIS_PATH.write_text(
         json.dumps(error_payload, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     logger.info("Saved error analysis (%d curated examples) -> %s", len(error_payload["examples"]), ERROR_ANALYSIS_PATH)
 
-    # Console summary
     print("\n=== SciCite Test Set Benchmark ===")
     for key, _, display_name in MODEL_SPECS:
         m = models_metrics[key]
